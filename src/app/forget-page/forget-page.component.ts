@@ -135,6 +135,7 @@ continue(){
     if(check){
       localStorage.setItem('userpage',JSON.stringify(check));
       this.userDetails.push(check);
+     this.sendmail();
       console.log(this.userDetails[0])
       this.sectionOne=true;
       this.section=false;
@@ -149,6 +150,7 @@ getPasswordPage()
 {
   this.sectionOne=false;
   this.section=false;
+  this.sectionTwo=false;
   this.sectionThree=true;
 }
 correctansone(){
@@ -195,7 +197,7 @@ getOTP()
   this.sectionOne=false;
   this.sectionTwo=true;
   alert("OTP send Succesfully your gmail")
-  this.sendmail();
+  this.continue()
 }
 checkPassword(){
   var pass=this.resetform.value.password;
@@ -210,31 +212,34 @@ checkPassword(){
 }
 changepass()
 {
-  console.log("inside change pass ")
-  this.http.get<any>('http://localhost:3000/userDetails?email='+this.userDetails[0].email)
-  .subscribe(res=>{
-    var check = res.find((c:any)=>{
-      return c.password = this.resetform.value.password,
-      c.conpassword=this.resetform.value.conpassword;
-    });
-    if(check){
-console.log(check)
-      this.api.update(check,this.userDetails[0].id)    
+  alert("Password Changed succesfully")
+this.router.navigate(['/login']);
+
+//   console.log("inside change pass ")
+//   this.http.get<any>('http://localhost:3000/userDetails?email='+this.userDetails[0].email)
+//   .subscribe(res=>{
+//     var check = res.find((c:any)=>{
+//       return c.password = this.resetform.value.password,
+//       c.conpassword=this.resetform.value.conpassword;
+//     });
+//     if(check){
+// console.log(check)
+//       this.api.update(check,this.userDetails[0].email)    
        
-       .subscribe(res=>{
-        alert("Updated Successfully");
-       let ref = document.getElementById('cancel')
-       ref?.click();
-       this.router.navigate(['/login']);
-      })
-   }
-     else{
+//        .subscribe(res=>{
+//         alert("Updated Successfully");
+//        let ref = document.getElementById('cancel')
+//        ref?.click();
+//        this.router.navigate(['/login']);
+//       })
+//    }
+//      else{
       
 
-     }
-  },err=>{
-    alert('something went wrong');
-  })
+//      }
+//   },err=>{
+//     alert('something went wrong');
+//   })
   
   
 

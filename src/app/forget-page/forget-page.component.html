@@ -84,7 +84,7 @@
   
                     
             <div class="text-center text-lg-center mt-4 d-flex justify-content-center">
-              <button  type="button" name="otp" id="otp"  class="btn btn-sm BtnStyle"  [disabled]="otpform.invalid || incorrectotp">Reset Now</button>
+              <button  type="button" name="otp" id="otp"  class="btn btn-sm BtnStyle"  [disabled]="otpform.invalid || incorrectotp" (click)="getPasswordPage()">Reset Now</button>
             </div>
         </form>
         </div>

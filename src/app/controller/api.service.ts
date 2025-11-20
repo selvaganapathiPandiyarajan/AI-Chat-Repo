@@ -58,9 +58,9 @@ getLogin(email:any ,password:any)
       return res;
     }))
 }
-update(data : any,id: any ){
+update(data : any,email: any ){
    
-  return this.http.put<any>("http://localhost:3000/userDetails/"+id,data)
+  return this.http.put<any>("http://localhost:3000/userDetails/"+email,data)
   .pipe(map((res:any)=>{
     return res;
   }))

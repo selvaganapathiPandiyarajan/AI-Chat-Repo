@@ -93,7 +93,7 @@ companyColorMapVal:{ [key: string]: string } = {
   });
 }
 filterBar(type: string): void {
-  this.selectedAsset = type;  
+  this.selectedAsset = type;  // ✅ update selectedAsset for ngClass
   this.updateBarChart(type);
 }
 hexToRgba(hex: string, alpha: number): string {

@@ -23,8 +23,8 @@
       "firstname": "selva",
       "lastname": "ganapathi",
       "email": "selva@gmail.com",
-      "password": "selva",
-      "conpassword": "selva",
+      "password": "gana",
+      "conpassword": "gana",
       "address": "Madurai",
       "contact": 8190086456,
       "cardNo": "432145678958",
@@ -32,6 +32,63 @@
       "Amount": "5000",
       "ExDate": "25/07",
       "otp": 863996
+    },
+    {
+      "id": "d4bf",
+      "firstname": "selva",
+      "lastname": "ganapathi",
+      "email": "selva@gmail.com",
+      "password": "gana",
+      "conpassword": "gana",
+      "address": "Madurai",
+      "contact": 8190086456,
+      "cardNo": "432145678958",
+      "Cvv": "487",
+      "Amount": "5000",
+      "ExDate": "25/07",
+      "otp": 863996
+    },
+    {
+      "id": "bd4f",
+      "firstname": "Selvaga",
+      "lastname": "Pandiyarajan",
+      "email": "kumar@gmail.com",
+      "password": "selva",
+      "conpassword": "selva",
+      "address": "Paravai",
+      "contact": 8190086456,
+      "Cvv": "2",
+      "Amount": 1000,
+      "ExDate": "20/02/2030",
+      "otp": 934843
+    },
+    {
+      "id": "5b03",
+      "firstname": "karan",
+      "lastname": "raj",
+      "email": "karan@gmail.com",
+      "password": "karan",
+      "conpassword": "karan",
+      "address": "Paravai",
+      "contact": 8190086456,
+      "Cvv": "123",
+      "Amount": 1000,
+      "ExDate": "20/02/2030",
+      "otp": 316523
+    },
+    {
+      "id": "661d",
+      "firstname": "Selva",
+      "lastname": "Pandiyarajan",
+      "email": "selvapandiyaraja2112@gmail.com",
+      "password": "selva",
+      "conpassword": "selva",
+      "address": "Paravai",
+      "contact": 8190086456,
+      "Cvv": "123",
+      "Amount": 1000,
+      "ExDate": "20/02/2030",
+      "otp": 560516
     }
   ],
   "AccountDetails": [
@@ -698,6 +755,32 @@
       "text": "Bonds for July-14",
       "Inverstor": "Apple",
       "price": 200
+    },
+    {
+      "id": "f57a",
+      "firstname": "selva",
+      "lastname": "ganapathi",
+      "email": "selva@gmail.com",
+      "contact": 8190086456,
+      "date": "2025-08-21",
+      "Asset": "Stocks",
+      "Quantity": "1",
+      "text": "Stocks for today",
+      "Inverstor": "bank savings",
+      "price": 200
+    },
+    {
+      "id": "9528",
+      "firstname": "selva",
+      "lastname": "ganapathi",
+      "email": "selva@gmail.com",
+      "contact": 8190086456,
+      "date": "2025-08-21",
+      "Asset": "Real",
+      "Quantity": "22",
+      "text": "real estate for 21 Aug",
+      "Inverstor": "Google",
+      "price": 100
     }
   ]
 }

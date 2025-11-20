@@ -136,10 +136,10 @@ export class SignupdetailsComponent implements OnInit {
     this.DataAdd.conpassword = this.signupForm.value.conpassword;
     this.DataAdd.address = this.signupForm.value.address;
     this.DataAdd.contact = this.signupForm.value.contact;
-    this.DataAdd.cardNo = this.accDetailsValue.CardNO;
-    this.DataAdd.Cvv = this.accDetailsValue.Cvv;
-    this.DataAdd.Amount = this.accDetailsValue.Amount;
-    this.DataAdd.ExDate = this.accDetailsValue.ExDate;
+    this.DataAdd.cardNo = this.signupForm.value.CardNO;
+    this.DataAdd.Cvv = this.signupForm.value.Cvv;
+    this.DataAdd.Amount = 1000;
+    this.DataAdd.ExDate = "20/02/2030";
     this.DataAdd.otp = this.otpvalue;
 
     console.log("Final registration object:", this.DataAdd);
