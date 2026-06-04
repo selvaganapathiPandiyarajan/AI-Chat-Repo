@@ -1,0 +1,29 @@
+<div class="chat-area">
+  <!-- Top bar -->
+  <div class="chat-topbar">
+    <div class="topbar-left">
+      <div class="topbar-title">
+        {{ session?.title || 'Exploring Different AI Models' }}
+      </div>
+      <div class="topbar-sub" *ngIf="session?.messages?.length">
+        {{ session?.messages?.length }} messages
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="model-indicator-row">
+        <div class="model-indicator openai-ind" title="Gemini (V1 Beta)"></div>
+        <div class="model-indicator anthropic-ind" title="Gemma (V3)"></div>
+        <div class="model-indicator ollama-ind" title="Qwen (V2)"></div>
+      </div>
+      <span class="compare-label">Compare All Models</span>
+    </div>
+  </div>
+
+  <!-- Scrollable messages -->
+  <app-model-cards></app-model-cards>
+
+  <!-- Search bar pinned at bottom -->
+  <div class="search-container">
+    <app-search-bar></app-search-bar>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div class="cards-area">
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="!session || session.messages.length === 0">
+    <div class="empty-icon">⬡</div>
+    <h2 class="empty-title">Compare All AI Models</h2>
+    <p class="empty-sub">Ask a question below to see responses from all active models side by side</p>
+    <div class="suggestion-chips">
+      <span class="chip" value="What is Java?" (click)="onSuggestionClick($event)">What is Java?</span>
+      <span class="chip" value="Explain REST APIs" (click)="onSuggestionClick($event)">Explain REST APIs</span>
+      <span class="chip" value="How does async/await work?" (click)="onSuggestionClick($event)">How does async/await work?</span>
+      <span class="chip" value="Pros and cons of microservices" (click)="onSuggestionClick($event)">Pros and cons of microservices</span>
+    </div>
+  </div>
+
+  <!-- Chat history -->
+  <div class="chat-history" *ngIf="session && session.messages.length > 0">
+
+    <!-- Iterate through messages -->
+    <ng-container *ngFor="let msg of allMessages">
+
+      <!-- User message -->
+      <div class="user-bubble" *ngIf="msg.role === 'user'">
+        <div class="user-bubble__attachments" *ngIf="msg.attachments?.length">
+          <ng-container *ngFor="let att of msg.attachments">
+            <img *ngIf="att.type === 'image'" [src]="att.dataUrl" [alt]="att.name" class="att-preview-img" />
+            <div *ngIf="att.type === 'file'" class="att-preview-file">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              {{ att.name }}
+            </div>
+          </ng-container>
+        </div>
+        <div class="user-bubble__text">{{ msg.content }}</div>
+      </div>
+
+      <!-- Model responses grid -->
+      <div class="model-grid" *ngIf="msg.role === 'assistant' && msg.modelResponses">
+        <!-- Response order -->
+        <div class="response-order">
+          <span class="order-label">Response Order:</span>
+          <ng-container *ngFor="let r of msg.modelResponses; let i = index">
+            <span class="order-item" [style.color]="r.color">
+              {{ i + 1 }}. {{ r.modelName }} ({{ getRankLabel(i + 1) === 'Fastest' ? 'fastest' : formatTime(r.responseTime) }})
+            </span>
+          </ng-container>
+        </div>
+
+        <!-- Cards -->
+        <div class="cards-grid">
+          <div
+            class="model-card"
+            *ngFor="let response of msg.modelResponses; let i = index"
+            [style.--card-color]="response.color"
+          >
+            <!-- Card header -->
+            <div class="card-header" [style.border-bottom-color]="response.color + '33'">
+              <div class="card-rank" [style.background]="response.color + '22'" [style.color]="response.color">
+                {{ response.rank }}
+              </div>
+              <div class="card-title" [style.color]="response.color">{{ response.modelName }}</div>
+              <div class="card-meta">
+                <span class="card-time" [title]="'Response time: ' + formatTime(response.responseTime)">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  {{ formatTime(response.responseTime) }}
+                </span>
+                <span class="card-badge fastest-badge" *ngIf="response.rank === 1">fastest</span>
+              </div>
+            </div>
+
+            <!-- Card body -->
+            <div class="card-body">
+              <div class="response-label">Response:</div>
+              <div class="response-content" [innerHTML]="formatContent(response.content)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </ng-container>
+
+    <!-- Loading skeleton -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="loading-prompt">
+        <div class="loading-dot"></div>
+        <span>Querying all models…</span>
+      </div>
+      <div class="cards-grid skeleton-grid">
+        <div class="model-card skeleton-card" *ngFor="let _ of [1,2,3]">
+          <div class="card-header skeleton-header">
+            <div class="skel skel-sm"></div>
+            <div class="skel skel-md"></div>
+          </div>
+          <div class="card-body">
+            <div class="skel skel-line"></div>
+            <div class="skel skel-line" style="width:85%"></div>
+            <div class="skel skel-line" style="width:92%"></div>
+            <div class="skel skel-line" style="width:70%"></div>
+            <div class="skel skel-line" style="width:88%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

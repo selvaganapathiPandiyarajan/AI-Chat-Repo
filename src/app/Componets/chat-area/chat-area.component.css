@@ -1,0 +1,109 @@
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-base);
+  position: relative;
+    max-width: 1200px !important;
+
+}
+
+.chat-area::before {
+  content: '';
+  inset: 0;
+  width:200%;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Top bar */
+.chat-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.topbar-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.model-indicator-row {
+  display: flex;
+  align-items: center;
+  gap: -4px;
+
+  .model-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--bg-surface);
+    margin-left: -3px;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+.openai-ind    { background: var(--openai);    color: var(--openai); }
+  .anthropic-ind { background: var(--anthropic); color: var(--anthropic); }
+  .ollama-ind    { background: var(--ollama);    color: var(--ollama); }
+}
+
+.compare-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 7px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: rgba(6,182,212,0.35);
+    color: var(--accent-cyan);
+    background: rgba(6,182,212,0.08);
+  }
+}
+
+/* Search container */
+.search-container {
+  padding: 16px 32px 20px;
+  background: linear-gradient(to top, var(--bg-base) 70%, transparent);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NavComponent } from './nav.component';
+import { ModelCardsComponent } from './model-cards.component';
 
-describe('NavComponent', () => {
-  let component: NavComponent;
-  let fixture: ComponentFixture<NavComponent>;
+describe('ModelCardsComponent', () => {
+  let component: ModelCardsComponent;
+  let fixture: ComponentFixture<ModelCardsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NavComponent]
+      imports: [ModelCardsComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(NavComponent);
+    fixture = TestBed.createComponent(ModelCardsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

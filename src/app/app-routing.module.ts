@@ -1,22 +1,20 @@
 
 import { RouterModule, Routes } from '@angular/router';
-import { SignupdetailsComponent } from './signupdetails/signupdetails.component';
-import { ForgetPageComponent } from './forget-page/forget-page.component';
-import { CustomerDashboardComponent } from './customer-dashboard/customer-dashboard.component';
-import { LogindetailsComponent } from './logindetails/logindetails.component';
-import { InvestmentComponent } from './investment/investment.component';
+import { ChatAreaComponent } from './Componets/chat-area/chat-area.component';
+import { SearchBarComponent } from './Componets/search-bar/search-bar.component';
+import { ModelCardsComponent } from './Componets/model-cards/model-cards.component';
+
 const routes: Routes = [
-  {path:'', redirectTo:'login', pathMatch:'full'},
-  {path:'signup', component:SignupdetailsComponent},
-  {path:'login', component:LogindetailsComponent},
-  {path:'forget',component:ForgetPageComponent},
-  {path:'user',component:CustomerDashboardComponent},
-  {path:'invest',component:InvestmentComponent},
+  {path:'',component:ChatAreaComponent},
+  {path:'chat',component:ChatAreaComponent},
+  {path:'search',component:SearchBarComponent},
+  {path:'model',component:ModelCardsComponent},
+
   {
     path: '',
     loadComponent: () =>
-      import('./logindetails/logindetails.component')
-        .then(mod => mod.LogindetailsComponent)
+      import('./Componets/chat-area/chat-area.component')
+        .then(mod => mod.ChatAreaComponent)
   }
 ];
 
